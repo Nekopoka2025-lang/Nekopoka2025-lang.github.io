@@ -5,7 +5,7 @@
   "description": "手账风格的静态博客",
   "scripts": {
     "build": "node build.js",
-    "serve": "npx --yes http-server landing -p 8080 -c-1",
+    "serve": "npx --yes http-server site -p 8080 -c-1",
     "serve:blog": "npx --yes http-server docs -p 8080 -c-1"
   },
   "dependencies": {

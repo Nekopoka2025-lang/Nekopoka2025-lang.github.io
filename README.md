@@ -1,6 +1,6 @@
 # Geometra
 
-The live site at [kellro.dpdns.org](https://kellro.dpdns.org/) is currently a handwritten “coming soon” landing page while new artwork is being drawn. That page lives in [`landing/`](landing/) and is what GitHub Pages deploys.
+The live site at [kellro.dpdns.org](https://kellro.dpdns.org/) is the handwritten Geometra site in [`site/`](site/). GitHub Pages deploys that folder. The earlier coming-soon page is kept in [`landing/`](landing/).
 
 The original scrapbook blog (Markdown in `posts/`, builder in `build.js`, output in `docs/`) is still in this repository and can be turned back on later.
 
@@ -25,11 +25,11 @@ The original scrapbook blog (Markdown in `posts/`, builder in `build.js`, output
 
 - `baseUrl`：路径前缀。如果仓库是用户主页（`username.github.io`），保持 `"/"`。如果是项目主页，改成 `"/仓库名/"`。
 - `siteUrl`：站点源，例如 `https://username.github.io`（不要带末尾斜杠，也不要重复写仓库路径）。填写后，RSS 与 sitemap 会使用绝对地址。没填时它们会写成相对路径，本地预览仍然可用。
-- 自定义域名 `kellro.dpdns.org` 已写入 `landing/CNAME`。
+- 自定义域名 `kellro.dpdns.org` 已写入 `site/CNAME`（`landing/CNAME` 里也有一份备份）。
 
 ## 本地预览
 
-当前上线的是 `landing/` 里的 Coming soon 页面：
+当前上线的是 `site/` 里的手写风格站点：
 
 ```bash
 npm run serve
@@ -75,7 +75,7 @@ npm run serve
 
 ## 部署到 GitHub Pages
 
-仓库里已经有 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)：推送到 `main` 后会把 `landing/` 发布到 GitHub Pages（自定义域名 `kellro.dpdns.org`）。博客的构建输出仍在 `docs/`，但当前工作流不会部署它。
+仓库里已经有 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)：推送到 `main` 后会把 `site/` 发布到 GitHub Pages（自定义域名 `kellro.dpdns.org`）。博客的构建输出仍在 `docs/`，Coming soon 页仍在 `landing/`，但当前工作流不会部署它们。
 
 Pages 的 Source 需要设为 **GitHub Actions**。
 

@@ -1,0 +1,127 @@
+/* Geometra v2 — layout measured from the 680 × 1024 mockup.
+   1u = 1 mockup pixel; scales with the viewport so proportions stay the same. */
+:root {
+  --u: clamp(0.5px, calc(100vw / 680), 2px);
+  --bg: #fff;
+  --ink: #111;
+  --grey-op: .36;              /* "There is nothing" grey (#a7a7a7 on white) */
+  --img-filter: none;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  --bg: #141414;
+  --ink: #eee;
+  --grey-op: .42;
+  --img-filter: invert(1) brightness(.93);
+  color-scheme: dark;
+}
+@media (max-width: 560px) { :root { --u: calc(100vw / 400); } }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  font-family: "Patrick Hand", "Gochi Hand", cursive;
+  overflow-x: hidden;
+  transition: background-color .3s ease, color .3s ease;
+}
+img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; filter: var(--img-filter); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.stage { width: calc(680 * var(--u)); max-width: 100%; margin: 0 auto; position: relative; }
+
+/* ---------- header ---------- */
+.top { display: flex; align-items: flex-start; height: calc(47.3 * var(--u)); }
+.logo { width: calc(130.2 * var(--u)); margin: calc(17.5 * var(--u)) 0 0 calc(12.8 * var(--u)); }
+.nav { margin-left: auto; display: flex; align-items: flex-start; }
+.nav a { position: relative; display: block; margin-top: calc(var(--t) * var(--u)); width: calc(var(--w) * var(--u)); }
+.nav a + a { margin-left: calc(var(--g) * var(--u)); }
+.nav a img { transition: transform .28s cubic-bezier(.22,1,.36,1); }
+.nav a:hover img, .nav a:focus-visible img { transform: rotate(-5deg) translateY(calc(-1 * var(--u))); }
+.nav a::after {                     /* the hand-drawn underline from the mockup */
+  content: ""; position: absolute; left: 0; width: 96%;
+  top: calc(var(--ul) * var(--u)); height: calc(5.3 * var(--u));
+  background: url(assets/nav-underline.png) no-repeat center / 100% 100%;
+  filter: var(--img-filter);
+  transform: scaleX(0); transform-origin: left center; opacity: .55;
+  transition: transform .3s cubic-bezier(.22,1,.36,1), opacity .2s;
+}
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+.nav a[aria-current="page"]::after { transform: scaleX(1); opacity: 1; }
+.nav a:focus-visible { outline: none; }
+.n-home  { --t: 27.6; --w: 31.3; --ul: 13.3; }
+.n-tag   { --t: 26;   --w: 23.4; --ul: 17.5; --g: 16; }
+.n-about { --t: 26;   --w: 41.4; --ul: 15.4; --g: 10; }
+
+.theme {
+  width: calc(25.5 * var(--u)); height: calc(28.7 * var(--u));
+  margin: calc(18.6 * var(--u)) calc(9 * var(--u)) 0 calc(22 * var(--u));
+  position: relative; border-radius: 50%;
+  transition: transform .45s cubic-bezier(.22,1,.36,1);
+}
+.theme:hover { transform: rotate(35deg) scale(1.1); }
+.theme:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.theme img, .theme svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .25s, transform .4s; }
+.theme svg { stroke: var(--ink); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: rotate(-60deg) scale(.6); }
+html[data-theme="dark"] .theme img { opacity: 0; transform: rotate(60deg) scale(.6); }
+html[data-theme="dark"] .theme svg { opacity: 1; transform: none; }
+
+/* ---------- hero (all centred; small x offsets copy the mockup) ---------- */
+.title   { width: calc(271.5 * var(--u)); margin: calc(45.1 * var(--u)) auto 0; position: relative; left: calc(-0.7 * var(--u)); }
+.tagline { width: calc(309.2 * var(--u)); margin: calc(15 * var(--u)) auto 0; position: relative; left: calc(3.2 * var(--u)); }
+.start-wrap { width: max-content; margin: calc(22.8 * var(--u)) auto 0; position: relative; left: calc(3.2 * var(--u)); }
+.start { position: relative; display: inline-block; width: calc(117.9 * var(--u)); vertical-align: top; }
+.start img { transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.start::before {                    /* sketchy box drawn in on hover */
+  content: ""; position: absolute;
+  inset: calc(-7 * var(--u)) calc(-14 * var(--u));
+  border: calc(2.2 * var(--u)) solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  opacity: 0; transform: rotate(-2deg) scale(.92);
+  transition: opacity .25s, transform .35s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+.start:hover::before, .start:focus-visible::before { opacity: 1; transform: rotate(-1deg) scale(1); }
+.start:hover img { transform: rotate(-2deg); }
+.start:active img { transform: rotate(-2deg) translateY(calc(1.5 * var(--u))); }
+.start:focus-visible { outline: none; }
+
+/* ---------- recently ---------- */
+.recent { scroll-margin-top: calc(24 * var(--u)); }
+.recent-label { width: calc(86.1 * var(--u)); margin: calc(45.2 * var(--u)) 0 0 calc(53.1 * var(--u)); }
+.empty { width: calc(159.9 * var(--u)); margin: calc(49.9 * var(--u)) auto 0; position: relative; left: calc(8.3 * var(--u)); opacity: var(--grey-op); }
+
+/* ---------- footer, pinned to the bottom of the viewport ---------- */
+main { flex: 1 0 auto; }
+footer { flex: 0 0 auto; padding: calc(40 * var(--u)) 0 calc(1.4 * var(--u)); }
+.socials { display: flex; align-items: center; width: max-content; margin: 0 auto; position: relative; left: calc(2.6 * var(--u)); }
+.socials a { display: block; }
+.socials a + a { margin-left: calc(24.8 * var(--u)); }
+.socials img { width: auto; height: calc(var(--h) * var(--u)); transition: transform .28s cubic-bezier(.22,1,.36,1); }
+.socials a:hover img, .socials a:focus-visible img { transform: scale(1.14) rotate(-7deg); }
+.socials a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+.foot-text { width: calc(205.6 * var(--u)); margin: calc(7.4 * var(--u)) auto 0; position: relative; left: calc(7.7 * var(--u)); }
+
+/* ---------- sub pages ---------- */
+.page-h { font-family: "Gochi Hand", "Patrick Hand", cursive; font-weight: 400; text-align: center;
+  font-size: calc(64 * var(--u)); line-height: 1; margin: calc(45 * var(--u)) 0 0; letter-spacing: .02em; }
+.page-sub { text-align: center; font-size: calc(18 * var(--u)); margin: calc(10 * var(--u)) 0 0; opacity: .7; }
+.about-hello { width: calc(300 * var(--u)); margin: calc(40 * var(--u)) auto 0; }
+.about-body { width: calc(400 * var(--u)); margin: calc(26 * var(--u)) auto 0; font-size: calc(19 * var(--u)); line-height: 1.6; text-align: center; }
+
+/* ---------- entrance, same rhythm as the original site ---------- */
+.fade { opacity: 0; animation: fade-up .85s ease forwards; animation-delay: var(--d, 0s); }
+.empty.fade { animation-name: fade-up-grey; }
+@keyframes fade-up { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes fade-up-grey { from { opacity: 0; translate: 0 10px; } to { opacity: var(--grey-op); translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fade { animation: none; opacity: 1; } .empty.fade { opacity: var(--grey-op); }
+  * { transition: none !important; }
+}
+@media (max-width: 560px) {
+  .recent-label { margin-left: calc(24 * var(--u)); }
+  .logo { margin-left: calc(14 * var(--u)); }
+  .theme { margin-right: calc(14 * var(--u)); }
+}

@@ -25,7 +25,6 @@ database_name = "kellro-guestbook"
 database_id = "f9688679-91a6-4900-8a2b-a19887dbea7b"
 migrations_dir = "migrations"
 
-# The wildcard pattern does not match the collection path itself, so both
 # One wildcard route covers /api/guestbook, /api/guestbook?query, and /api/guestbook/* (the bare
 # pattern without * does not match when a query string is present). The Worker itself
 # rejects paths that are not /api/guestbook or /api/guestbook/...

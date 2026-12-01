@@ -21,3 +21,26 @@
     });
   });
 })();
+document.addEventListener('DOMContentLoaded', function () {
+  var link = document.querySelector('[data-scroll-social]'), social = document.getElementById('social');
+  if (!link || !social) return;
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    social.classList.remove('nudge'); void social.offsetWidth; social.classList.add('nudge');
+    setTimeout(function () { social.classList.remove('nudge'); var f = social.querySelector('a'); f && f.focus({ preventScroll: true }); }, 1500);
+  });
+});
+document.addEventListener('DOMContentLoaded', function () {
+  var tag = document.querySelector('[data-tag]'), soon = document.getElementById('style');
+  if (!tag || !soon) return;
+  tag.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (history.replaceState) history.replaceState(null, '', '#style');
+    tag.classList.remove('swing'); soon.classList.remove('pulse'); void tag.offsetWidth;
+    tag.classList.add('swing'); soon.classList.add('pulse');
+    var r = soon.getBoundingClientRect();
+    if (r.bottom > innerHeight) soon.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(function () { tag.classList.remove('swing'); soon.classList.remove('pulse'); }, 1500);
+  });
+});

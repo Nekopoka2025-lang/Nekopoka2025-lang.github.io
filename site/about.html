@@ -13,32 +13,43 @@
 </head>
 <body>
   <header class="stage top fade" style="--d:.02s">
-    <a class="logo" href="index.html" aria-label="Hello I'm Geometra — home"><img src="assets/logo.png" alt="Hello I'm Geometra" width="245" height="38"></a>
+    <a class="logo" href="index.html" aria-label="Hello I'm Geometra — home"><img src="assets/logo.svg" alt="Hello I'm Geometra" width="245" height="38"></a>
     <nav class="nav" aria-label="Main">
-      <a class="n-home" href="index.html"><img src="assets/nav-home.png" alt="Home" width="59" height="24"></a>
-      <a class="n-tag" href="tag.html"><img src="assets/nav-tag.png" alt="Tag" width="44" height="31"></a>
-      <a class="n-about" href="about.html" aria-current="page"><img src="assets/nav-about.png" alt="about" width="78" height="27"></a>
+      <a class="n-home" href="index.html"><img src="assets/nav-home.svg" alt="Home" width="59" height="24"></a>
+      <a class="n-tag" href="tag.html"><img src="assets/nav-tag.svg" alt="Tag" width="44" height="31"></a>
+      <a class="n-about" href="about.html" aria-current="page"><img src="assets/nav-about.svg" alt="about" width="78" height="27"></a>
     </nav>
     <button class="theme" type="button" aria-label="切换到深色模式" aria-pressed="false">
-      <img src="assets/sun.png" alt="" width="48" height="54">
+      <img src="assets/sun.svg" alt="" width="48" height="54">
       <svg viewBox="0 0 26 29" aria-hidden="true"><path d="M17.5 6.5 C 11 7.5, 8.5 13, 10 17.5 C 11.5 22, 16.5 24, 21.5 21.5 C 19 26, 12.5 27, 8 24 C 3 20.5, 2.5 12.5, 7.5 8.5 C 10.5 6, 14.5 5.6, 17.5 6.5 Z"/><path d="M20 4.5 l0 3.2 M18.4 6.1 l3.2 0" /><path d="M23.4 12.2 l0 2 M22.4 13.2 l2 0"/></svg>
     </button>
   </header>
 
-  <main class="stage">
-    <h1 class="page-h fade" style="--d:.05s">about</h1>
-    <img class="about-hello fade" style="--d:.16s" src="assets/hello.png" alt="Hello I'm Geometra" width="785" height="169">
-    <img class="tagline fade" style="--d:.28s" src="assets/tagline.png" alt="Here is a site about personality blog — you may ask: why handwriting? Cause I'll tired of rigid printing" width="582" height="109">
-    <p class="about-body fade" style="--d:.4s">I write, draw and record everything by hand here.<br>Say hi on any of the links below ↓</p>
+  <main class="about-stage">
+    <h1 class="ab ab-title fade" style="--d:.05s"><img src="assets/about-title.svg" alt="about." width="1070" height="299"></h1>
+    <h2 class="ab ab-who fade" style="--d:.15s"><img src="assets/about-who.svg" alt="WHO AM I ?" width="392" height="85"></h2>
+    <p class="ab-row fade" style="--d:.2s">
+      <img class="ab-im" src="assets/about-im.svg" alt="I'm Geometra." width="327" height="59">
+      <img class="ab-ask" src="assets/about-ask.svg" alt="You may ask: what does Geometra mean ?" width="908" height="90">
+    </p>
+    <p class="ab ab-p1 fade-grey" style="--d:.24s"><img src="assets/about-p1.svg" alt="Geometra is not correct word. I combie geometry with Astra and meta. It symbol as nothing." width="1132" height="112"></p>
+    <h2 class="ab ab-why fade" style="--d:.28s"><img src="assets/about-why.svg" alt="WHY I CREAT THIS SITE" width="850" height="79"></h2>
+    <p class="ab ab-hon fade" style="--d:.33s"><img src="assets/about-honest.svg" alt="To be honest: Idle nothing to do" width="741" height="92"></p>
+    <p class="ab ab-p2 fade-grey" style="--d:.37s"><img src="assets/about-p2.svg" alt="I subscribed Grok bot Premium and didn't know what to do with it, So this shit was born" width="1244" height="137"></p>
+    <h2 class="ab ab-more fade" style="--d:.41s"><img src="assets/about-more.svg" alt="IF YOU WANNA LEARN MORE ABOUT ME" width="1413" height="92"></h2>
+    <p class="ab ab-scroll fade" style="--d:.46s"><a href="#social" data-scroll-social><img src="assets/about-scroll.svg" alt="Scroll to the bottom of the page" width="889" height="104"><span class="ab-arrow" aria-hidden="true">↓</span></a></p>
+    <figure class="ab-map fade" style="--d:.55s">
+      <picture><img src="assets/about-map.svg" alt="简笔画地图：My digital position" width="1400" height="1634" loading="lazy" decoding="async"></picture>
+    </figure>
   </main>
   <footer class="stage fade" style="--d:.6s">
-    <nav class="socials" aria-label="Social media">
-      <a href="https://x.com/durinna91788" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" style="--h:24.4"><img src="assets/icon-twitter.png" alt="" width="99" height="79"></a>
-      <a href="https://www.instagram.com/geometra2020" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="--h:24.4"><img src="assets/icon-instagram.png" alt="" width="84" height="80"></a>
-      <a href="https://www.facebook.com/share/19M6A4QUwS/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="--h:31.3"><img src="assets/icon-facebook.png" alt="" width="65" height="114"></a>
-      <a href="https://t.me/Nekopoka" target="_blank" rel="noopener noreferrer" aria-label="Telegram" style="--h:22.3"><img src="assets/icon-telegram.png" alt="" width="83" height="71"></a>
+    <nav class="socials" id="social" aria-label="Social media">
+      <a href="https://x.com/durinna91788" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" style="--h:24.4"><img src="assets/icon-twitter.svg" alt="" width="99" height="79"></a>
+      <a href="https://www.instagram.com/geometra2020" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="--h:24.4"><img src="assets/icon-instagram.svg" alt="" width="84" height="80"></a>
+      <a href="https://www.facebook.com/share/19M6A4QUwS/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="--h:31.3"><img src="assets/icon-facebook.svg" alt="" width="65" height="114"></a>
+      <a href="https://t.me/Nekopoka" target="_blank" rel="noopener noreferrer" aria-label="Telegram" style="--h:22.3"><img src="assets/icon-telegram.svg" alt="" width="83" height="71"></a>
     </nav>
-    <img class="foot-text" src="assets/footer-text.png" alt="@Geometra handwriting record everything" width="387" height="26">
+    <img class="foot-text" src="assets/footer-text.svg" alt="@Geometra handwriting record everything" width="387" height="26">
   </footer>
 </body>
 </html>

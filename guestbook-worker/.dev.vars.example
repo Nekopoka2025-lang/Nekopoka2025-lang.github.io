@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local `wrangler dev`. Do not commit .dev.vars.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=dev-bypass
+IP_HASH_SALT=local-dev-salt-not-for-production
+ADMIN_DELETE_TOKEN=dev-admin-token

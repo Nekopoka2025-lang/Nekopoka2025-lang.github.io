@@ -1,0 +1,16 @@
+{
+  "name": "kellro-guestbook-worker",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker backend for the Kellro drawing guestbook",
+  "scripts": {
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 8788",
+    "schema:local": "wrangler d1 execute kellro-guestbook --local --file=schema.sql",
+    "test": "node test/validate.test.mjs && node test/api.test.mjs",
+    "test:unit": "node test/validate.test.mjs",
+    "test:api": "node test/api.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

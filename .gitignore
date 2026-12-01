@@ -4,3 +4,8 @@ node_modules/
 .cache/
 
 _src_assets/
+
+# Guestbook worker local state and secrets
+guestbook-worker/.wrangler/
+guestbook-worker/.dev.vars
+guestbook-worker/node_modules/

@@ -1,0 +1,41 @@
+# Kellro guestbook Worker for https://kellro.dpdns.org
+name = "kellro-guestbook"
+main = "src/index.js"
+compatibility_date = "2025-10-11"
+
+# Public / tunable limits (strings; parsed as integers in the Worker).
+# These are Web Design's proposed defaults and are still to be confirmed with Kellro.
+# TURNSTILE_SITE_KEY is public (also returned by GET /api/guestbook/config).
+[vars]
+MAX_DRAWING_BYTES = "51200"
+MAX_STROKES = "200"
+MAX_POINTS = "5000"
+RATE_LIMIT_PER_HOUR = "5"
+MAX_ENTRIES = "1000"
+LIST_LIMIT_DEFAULT = "50"
+LIST_LIMIT_MAX = "100"
+ALLOWED_ORIGINS = "https://kellro.dpdns.org,https://www.kellro.dpdns.org"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGbRQ33P4P0FhIOq"
+
+# Remote D1 (account fb4a4dd893786aee74db937d5b9fe861). Local `wrangler dev`
+# still persists to .wrangler/state/ and does not touch this production database.
+[[d1_databases]]
+binding = "DB"
+database_name = "kellro-guestbook"
+database_id = "f9688679-91a6-4900-8a2b-a19887dbea7b"
+migrations_dir = "migrations"
+
+# The wildcard pattern does not match the collection path itself, so both
+# routes are required: /api/guestbook and /api/guestbook/config, /:id, etc.
+[[routes]]
+pattern = "kellro.dpdns.org/api/guestbook"
+zone_name = "kellro.dpdns.org"
+
+[[routes]]
+pattern = "kellro.dpdns.org/api/guestbook/*"
+zone_name = "kellro.dpdns.org"
+
+# Production secrets (set with `wrangler secret put` / `secret bulk`, never commit):
+#   TURNSTILE_SECRET_KEY
+#   IP_HASH_SALT
+#   ADMIN_DELETE_TOKEN

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>Geometra · Coming soon</title>
+  <meta name="description" content="Hello I'm Geometra. Current site is under testing — coming soon. Stay tuned.">
+  <link rel="canonical" href="https://kellro.dpdns.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Geometra">
+  <meta property="og:title" content="Geometra · Coming soon">
+  <meta property="og:description" content="Hello I'm Geometra. Current site is under testing — coming soon. Stay tuned.">
+  <meta property="og:url" content="https://kellro.dpdns.org/">
+  <meta property="og:image" content="https://kellro.dpdns.org/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Geometra · Coming soon">
+  <meta name="twitter:description" content="Hello I'm Geometra. Current site is under testing — coming soon. Stay tuned.">
+  <meta name="twitter:image" content="https://kellro.dpdns.org/assets/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      color: #111;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100svh;
+      min-height: 100dvh;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page {
+      min-height: 100svh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
+    }
+
+    .hero {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      max-width: 1120px;
+      padding-top: clamp(16px, 8vh, 80px);
+    }
+
+    .hero picture,
+    .hero img {
+      display: block;
+    }
+
+
+    .hero picture {
+      max-width: 100%;
+    }
+
+    .hero img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .hello {
+      width: clamp(220px, 42vw, 560px);
+    }
+
+    .testing {
+      width: clamp(210px, 44vw, 580px);
+      margin-top: clamp(16px, 6.4vh, 56px);
+    }
+
+    .coming {
+      width: clamp(150px, 26vw, 380px);
+      margin-top: clamp(12px, 4.2vh, 40px);
+    }
+
+    .stay {
+      width: clamp(260px, min(68vw, 80vh), 920px);
+      margin-top: clamp(4px, 1.2vh, 16px);
+    }
+
+    .socials {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(20px, 5.2vw, 56px);
+      width: 100%;
+      margin-top: auto;
+      padding-top: clamp(28px, 8vh, 96px);
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+
+    .socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .socials img {
+      display: block;
+      height: clamp(32px, 5.6vw, 52px);
+      width: auto;
+      max-width: min(64px, 100%);
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .socials a:hover img,
+    .socials a:focus-visible img {
+      transform: scale(1.14) rotate(-7deg);
+    }
+
+    .socials a:focus-visible {
+      outline: 2px solid #111;
+      outline-offset: 3px;
+    }
+
+    .hero .line {
+      opacity: 0;
+      animation: fade-up 0.85s ease forwards;
+    }
+
+    .hello  { animation-delay: 0.05s; }
+    .testing { animation-delay: 0.16s; }
+    .coming { animation-delay: 0.28s; }
+    .stay   { animation-delay: 0.4s; }
+
+    .socials a {
+      opacity: 0;
+      animation: fade-up 0.7s ease forwards;
+    }
+    .socials a:nth-child(1) { animation-delay: 0.55s; }
+    .socials a:nth-child(2) { animation-delay: 0.62s; }
+    .socials a:nth-child(3) { animation-delay: 0.69s; }
+    .socials a:nth-child(4) { animation-delay: 0.76s; }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hello   { width: clamp(230px, 78vw, 420px); }
+      .testing { width: clamp(220px, 82vw, 440px); }
+      .coming  { width: clamp(150px, 50vw, 280px); }
+      .stay    { width: clamp(250px, 88vw, 520px); }
+      .hero    { padding-top: clamp(20px, 6vh, 48px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero .line,
+      .socials a,
+      .socials img {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="visually-hidden">Hello I'm Geometra — Coming soon. Stay tuned.</h1>
+  <main class="page">
+    <div class="hero">
+      <picture class="line hello">
+        <source type="image/webp" srcset="/assets/hello.webp">
+        <img src="/assets/hello.png" alt="Hello I'm Geometra" width="785" height="169" draggable="false">
+      </picture>
+      <picture class="line testing">
+        <source type="image/webp" srcset="/assets/testing.webp">
+        <img src="/assets/testing.png" alt="current site is under testing" width="841" height="82" draggable="false">
+      </picture>
+      <picture class="line coming">
+        <source type="image/webp" srcset="/assets/coming-soon.webp">
+        <img src="/assets/coming-soon.png" alt="Coming soon" width="484" height="126" draggable="false">
+      </picture>
+      <picture class="line stay">
+        <source type="image/webp" srcset="/assets/stay-tuned.webp">
+        <img src="/assets/stay-tuned.png" alt="Stay tuned" width="1374" height="439" draggable="false">
+      </picture>
+    </div>
+    <nav class="socials" aria-label="Social media">
+      <a href="https://x.com/durinna91788" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+        <picture>
+          <source type="image/webp" srcset="/assets/icon-twitter.webp">
+          <img src="/assets/icon-twitter.png" alt="" width="99" height="79" draggable="false">
+        </picture>
+      </a>
+      <a href="https://www.instagram.com/geometra2020?avpt=MXBvc2w4NGg3dnNvdQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <picture>
+          <source type="image/webp" srcset="/assets/icon-instagram.webp">
+          <img src="/assets/icon-instagram.png" alt="" width="84" height="80" draggable="false">
+        </picture>
+      </a>
+      <a href="https://www.facebook.com/share/19M6A4QUwS/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <picture>
+          <source type="image/webp" srcset="/assets/icon-facebook.webp">
+          <img src="/assets/icon-facebook.png" alt="" width="65" height="114" draggable="false">
+        </picture>
+      </a>
+      <a href="https://t.me/Nekopoka" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+        <picture>
+          <source type="image/webp" srcset="/assets/icon-telegram.webp">
+          <img src="/assets/icon-telegram.png" alt="" width="83" height="71" draggable="false">
+        </picture>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

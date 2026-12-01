@@ -1,3 +1,11 @@
+# Geometra
+
+The live site at [kellro.dpdns.org](https://kellro.dpdns.org/) is currently a handwritten “coming soon” landing page while new artwork is being drawn. That page lives in [`landing/`](landing/) and is what GitHub Pages deploys.
+
+The original scrapbook blog (Markdown in `posts/`, builder in `build.js`, output in `docs/`) is still in this repository and can be turned back on later.
+
+---
+
 # My Journal
 
 一本手账风格的静态博客：横线笔记本纸、树叶光影、硬阴影贴纸卡片，以及会在悬停时放大的小黑点光标。纯 HTML / CSS / JS，构建后可直接用 GitHub Pages 发布。
@@ -17,19 +25,17 @@
 
 - `baseUrl`：路径前缀。如果仓库是用户主页（`username.github.io`），保持 `"/"`。如果是项目主页，改成 `"/仓库名/"`。
 - `siteUrl`：站点源，例如 `https://username.github.io`（不要带末尾斜杠，也不要重复写仓库路径）。填写后，RSS 与 sitemap 会使用绝对地址。没填时它们会写成相对路径，本地预览仍然可用。
-- 先不要添加 `CNAME` 文件；自定义域名准备好后再放进 `docs/` 或让构建脚本写入。
+- 自定义域名 `kellro.dpdns.org` 已写入 `landing/CNAME`。
 
 ## 本地预览
 
-需要 Node.js 18+。
+当前上线的是 `landing/` 里的 Coming soon 页面：
 
 ```bash
-npm install
-npm run build
 npm run serve
 ```
 
-然后打开提示的本地地址（默认 http://127.0.0.1:8080）。`docs/` 就是构建产物，也可以用任意静态服务器打开这个目录。
+然后打开 http://127.0.0.1:8080。若要预览仓库里仍保留的博客，先 `npm install && npm run build`，再执行 `npm run serve:blog`。
 
 ## 如何新增一篇文章
 
@@ -69,24 +75,23 @@ npm run serve
 
 ## 部署到 GitHub Pages
 
-仓库里已经有 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)：推送到 `main` 后会安装依赖、构建，并用官方的 `configure-pages` / `upload-pages-artifact` / `deploy-pages` 发布。
+仓库里已经有 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)：推送到 `main` 后会把 `landing/` 发布到 GitHub Pages（自定义域名 `kellro.dpdns.org`）。博客的构建输出仍在 `docs/`，但当前工作流不会部署它。
 
-第一次使用请在 GitHub 仓库打开 **Settings → Pages**，把 Source 设为 **GitHub Actions**。也可以改用 “Deploy from a branch”，文件夹选 `docs`。
-
-发布前记得按需要填写 `site.config.json` 里的 `baseUrl` 和 `siteUrl`，然后本地再跑一次 `npm run build` 并提交 `docs/`。
+Pages 的 Source 需要设为 **GitHub Actions**。
 
 ## 目录结构
 
 ```
 blog/
-├── site.config.json      # 站点名、作者、baseUrl
+├── landing/              # 当前上线的 Coming soon 页面
+├── site.config.json      # 站点名、作者、baseUrl（博客用）
 ├── build.js              # 把 Markdown 变成 HTML 的小构建脚本
 ├── package.json
 ├── posts/                # 文章源文件（Markdown + frontmatter）
 ├── src/
 │   ├── assets/           # style.css、app.js、favicon.svg
 │   └── img/              # 插画与占位图
-├── docs/                 # 构建输出（提交到 Git，可供 Pages 直接托管）
+├── docs/                 # 博客构建输出（暂不部署）
 └── .github/workflows/pages.yml
 ```
 

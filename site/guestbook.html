@@ -13,17 +13,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261201f">
-  <script src="theme.js?v=20261201f"></script>
+  <link rel="stylesheet" href="style.css?v=20261201g">
+  <script src="theme.js?v=20261201g"></script>
 </head>
 <body>
   <header class="stage top fade" style="--d:.02s">
     <a class="logo" href="index.html" aria-label="Hello I'm Geometra — home"><img src="assets/logo.svg" alt="Hello I'm Geometra" width="245" height="38"></a>
     <nav class="nav" aria-label="Main">
       <a class="n-home" href="index.html"><img src="assets/nav-home.svg" alt="Home" width="59" height="24"></a>
-      <a class="n-tag" href="tag.html"><img src="assets/nav-tag.svg" alt="Tag" width="44" height="31"></a>
+      <a class="n-tag" href="tag.html" aria-current="page"><img src="assets/nav-tag.svg" alt="Tag" width="44" height="31"></a>
       <a class="n-about" href="about.html"><img src="assets/nav-about.svg" alt="about" width="78" height="27"></a>
-      <a class="n-say" href="guestbook.html" aria-current="page"><img src="assets/nav-say.svg" alt="Say" width="86" height="72"></a>
     </nav>
     <button class="theme" type="button" aria-label="切换到深色模式" aria-pressed="false">
       <img src="assets/sun.svg" alt="" width="48" height="54">
@@ -32,26 +31,42 @@
   </header>
 
   <main class="gb-stage">
-    <h1 class="gb-title fade" style="--d:.05s"><img src="assets/gb-title.svg" alt="Say something to me" width="393" height="74"></h1>
-    <p class="gb-think fade" style="--d:.12s"><img src="assets/gb-think.svg" alt="Think about what you wanna say to me and then, write it down within the box" width="824" height="155"></p>
-    <p class="gb-keep fade" style="--d:.2s"><img src="assets/gb-keep.svg" alt="the site will keep it in page unless I delete it" width="793" height="94"></p>
+    <div class="gb-top fade" style="--d:.05s">
+      <a class="gb-back" href="tag.html">
+        <img src="assets/gb-back.svg" alt="Back" width="143" height="44">
+      </a>
+      <h1 class="gb-title"><img src="assets/gb-title.svg" alt="Say something to me" width="380" height="61"></h1>
+    </div>
+    <p class="gb-think fade" style="--d:.12s"><img src="assets/gb-think.svg" alt="Think about what you wanna say to me and then, write it down within the box" width="811" height="142"></p>
+    <p class="gb-keep fade" style="--d:.2s"><img src="assets/gb-keep.svg" alt="the site will keep it in page unless I delete it" width="780" height="81"></p>
 
     <div class="gb-board fade" id="gb-board" style="--d:.28s">
-      <img class="gb-frame" src="assets/gb-frame.svg" alt="" width="1038" height="512" aria-hidden="true">
-      <img class="gb-prompt" id="gb-prompt" src="assets/gb-write-here.svg" alt="write here" width="592" height="128">
+      <img class="gb-frame" src="assets/gb-frame.svg" alt="" width="1022" height="496" aria-hidden="true">
+      <img class="gb-prompt" id="gb-prompt" src="assets/gb-write-here.svg" alt="write here" width="579" height="115">
       <div class="gb-surface" id="gb-surface" role="application" aria-label="Drawing board. Draw with your pointer, finger, or pen.">
         <svg class="gb-live" id="gb-live" viewBox="0 0 1 1" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
       </div>
     </div>
 
-    <div class="gb-toolbar fade" style="--d:.34s">
-      <button type="button" class="gb-tool" id="gb-undo" disabled>undo</button>
-      <button type="button" class="gb-tool" id="gb-clear" disabled>clear</button>
+    <div class="gb-actions fade" id="gb-actions" style="--d:.34s">
+      <button type="button" class="gb-tool gb-undo" id="gb-undo" disabled>
+        <img src="assets/gb-undo.svg" alt="undo" width="64" height="31">
+      </button>
+      <button type="button" class="gb-tool gb-clear" id="gb-clear" disabled>
+        <img src="assets/gb-clear.svg" alt="clear" width="73" height="39">
+      </button>
+      <p class="gb-share" id="gb-share-label">
+        <img src="assets/gb-share.svg" alt="Share your feeling" width="428" height="100">
+      </p>
+      <div class="gb-send-wrap">
+        <button type="button" class="gb-send" id="gb-send" disabled aria-disabled="true">
+          <img src="assets/gb-send.svg" alt="Send" width="191" height="40">
+        </button>
+        <p class="gb-click-send">
+          <img src="assets/gb-click-send.svg" alt="Click this to send" width="142" height="23">
+        </p>
+      </div>
     </div>
-
-    <button type="button" class="gb-share fade" id="gb-share" style="--d:.4s" disabled aria-disabled="true">
-      <img src="assets/gb-share.svg" alt="Share your feeling" width="441" height="113">
-    </button>
     <p class="gb-status" id="gb-status" hidden role="status"></p>
     <noscript><p class="gb-status" role="status">JavaScript is needed to draw on this board.</p></noscript>
 
@@ -67,6 +82,6 @@
     </nav>
     <img class="foot-text" src="assets/footer-text.svg" alt="@Geometra handwriting record everything" width="387" height="26">
   </footer>
-  <script src="guestbook.js?v=20261201f"></script>
+  <script src="guestbook.js?v=20261201g"></script>
 </body>
 </html>

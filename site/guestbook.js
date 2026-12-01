@@ -44,7 +44,7 @@
   var useMock = false;
   var totalSaved = 0;
 
-  var board, surface, live, promptEl, shareBtn, undoBtn, clearBtn, statusEl, listEl;
+  var board, surface, live, promptEl, sendBtn, undoBtn, clearBtn, statusEl, listEl;
   var strokes = [];
   var current = null;
   var saved = [];
@@ -257,7 +257,8 @@
         host = document.createElement("div");
         host.id = "gb-turnstile";
         host.className = "gb-turnstile";
-        if (shareBtn && shareBtn.parentNode) shareBtn.parentNode.insertBefore(host, shareBtn.nextSibling);
+        var actions = $("#gb-actions");
+        if (actions && actions.parentNode) actions.parentNode.insertBefore(host, actions.nextSibling);
         else document.body.appendChild(host);
       }
       return new Promise(function (resolve, reject) {
@@ -341,9 +342,9 @@
     if (promptEl) promptEl.hidden = !show;
     if (board) board.classList.toggle("is-empty", show);
     var canShare = !isEmptySketch(strokes) && !submitting;
-    if (shareBtn) {
-      shareBtn.disabled = !canShare;
-      shareBtn.setAttribute("aria-disabled", canShare ? "false" : "true");
+    if (sendBtn) {
+      sendBtn.disabled = !canShare;
+      sendBtn.setAttribute("aria-disabled", canShare ? "false" : "true");
     }
     if (undoBtn) undoBtn.disabled = strokes.length === 0 && !current;
     if (clearBtn) clearBtn.disabled = strokes.length === 0 && !current;
@@ -457,7 +458,7 @@
     if (err) { setStatus(err, true); return; }
     submitting = true;
     updatePrompt();
-    setStatus("Sharing…");
+    setStatus("Sending…");
     getTurnstileToken().then(function (token) {
       return createDrawing(drawing, token);
     }).then(function (res) {
@@ -468,7 +469,7 @@
       renderList();
       setStatus("");
     }).catch(function (e) {
-      setStatus(friendlyError(e, "Couldn't share this drawing."), true);
+      setStatus(friendlyError(e, "Couldn't send this drawing."), true);
     }).then(function () {
       submitting = false;
       updatePrompt();
@@ -491,7 +492,7 @@
     surface = $("#gb-surface");
     live = $("#gb-live");
     promptEl = $("#gb-prompt");
-    shareBtn = $("#gb-share");
+    sendBtn = $("#gb-send");
     undoBtn = $("#gb-undo");
     clearBtn = $("#gb-clear");
     statusEl = $("#gb-status");
@@ -510,7 +511,7 @@
 
     undoBtn && undoBtn.addEventListener("click", undo);
     clearBtn && clearBtn.addEventListener("click", clearBoard);
-    shareBtn && shareBtn.addEventListener("click", function (e) { e.preventDefault(); share(); });
+    sendBtn && sendBtn.addEventListener("click", function (e) { e.preventDefault(); share(); });
 
     updatePrompt();
     loadConfig().then(loadSaved);

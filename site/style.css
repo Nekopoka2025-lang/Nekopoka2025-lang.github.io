@@ -102,6 +102,12 @@ footer { flex: 0 0 auto; padding: calc(40 * var(--u)) 0 calc(1.4 * var(--u)); }
 .socials img { width: auto; height: calc(var(--h) * var(--u)); transition: transform .28s cubic-bezier(.22,1,.36,1); }
 .socials a:hover img, .socials a:focus-visible img { transform: scale(1.14) rotate(-7deg); }
 .socials a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+/* "I was like… me" diagram above the home social icons.
+   Cropped from a 1080×1080 Grafika canvas: on phones the canvas maps to 100vw
+   (capped to the 24px gutters so labels don't kiss the edge); on desktop it is
+   65% of that relative size. Only present on the home footer. */
+.home-me { width: calc(680 * 0.65 * 1051 / 1080 * var(--u)); margin: 0 auto calc(28 * var(--u)); }
+.home-me img { display: block; width: 100%; height: auto; }
 .foot-text { width: calc(205.6 * var(--u)); margin: calc(7.4 * var(--u)) auto 0; position: relative; left: calc(7.7 * var(--u)); }
 
 /* ---------- sub pages ---------- */
@@ -156,8 +162,13 @@ footer { flex: 0 0 auto; padding: calc(40 * var(--u)) 0 calc(1.4 * var(--u)); }
 .ab-arrow { position: absolute; left: 100%; top: 18%; margin-left: calc(10 * var(--a)); font-family: "Patrick Hand", cursive;
   font-size: calc(30 * var(--a)); line-height: 1; opacity: 0; transition: opacity .25s, transform .35s; }
 .ab-scroll a:hover .ab-arrow { opacity: 1; transform: translateY(calc(5 * var(--a))); }
-/* hand-drawn map under the text block */
-.ab-map { width: calc(414 * var(--a)); margin: calc(171 * var(--a)) auto 0 !important; }
+/* "my avator" illustration above the map.
+   Cropped from a 1080×1080 Grafika canvas: on phones the canvas maps to 100vw;
+   on desktop it is scaled to 65% of that relative size. */
+.ab-avator { width: calc(1024 * 0.65 * 508 / 1080 * var(--a)); margin: calc(96 * var(--a)) auto 0 !important; }
+.ab-avator img { display: block; width: 100%; height: auto; }
+/* hand-drawn map under the illustration — same displayed width as before */
+.ab-map { width: calc(414 * var(--a)); margin: calc(40 * var(--a)) auto 0 !important; }
 .ab-map picture, .ab-map img { display: block; width: 100%; }
 @keyframes nudge { 0%,100% { transform: none; } 30% { transform: scale(1.18) rotate(-9deg); } 60% { transform: scale(1.06) rotate(5deg); } }
 .socials.nudge img { animation: nudge .7s cubic-bezier(.22,1,.36,1) 2; }
@@ -167,7 +178,8 @@ footer { flex: 0 0 auto; padding: calc(40 * var(--u)) 0 calc(1.4 * var(--u)); }
 @media (max-width: 560px) {
   :root { --a: calc((100vw - 32px) / 694); --shift: calc(186.3 * var(--a) - 16px); }
   .about-stage { width: 100%; }
-  .ab-map { width: 60%; margin-top: 56px !important; }
+  .ab-avator { width: calc(100vw * 508 / 1080); margin-top: 48px !important; }
+  .ab-map { width: 60%; margin-top: 32px !important; }
   .ab-title { margin-top: calc(30 * var(--a) + 18px) !important; }
 }
 /* grey paragraphs: fade up to their own opacity */
@@ -222,12 +234,14 @@ html[data-theme="dark"] { --tg-grey: .3; }
   .title { width: calc(271.5 * var(--u) * .8); }
   .tagline { max-width: calc(100% - 48px); }
   .recent-label { margin-left: 24px; }
+  .home-me { width: min(calc(100vw * 1051 / 1080), calc(100vw - 48px)); margin-bottom: 28px; }
 
   /* about: one text scale for every line, 24px gutters, smaller title, map 70% */
   .about-stage:not(.tag-stage) { --a: min(.52px, calc((100vw - 48px) / 694)); --shift: calc(186.3 * var(--a) - 24px); }
   .ab-title { width: min(42vw, 180px) !important; margin-left: auto !important; margin-right: auto !important; margin-top: 28px !important; left: 0; }
   .ab-who { margin-top: 36px !important; }
-  .ab-map { width: 70%; margin-top: 52px !important; }
+  .ab-avator { width: calc(100vw * 508 / 1080); margin-top: 48px !important; }
+  .ab-map { width: 70%; margin-top: 32px !important; }
 
   /* tag: centred column, one scale, nothing wider than the 24px gutters */
   .tag-stage { --a: min(.62px, calc((100vw - 48px) / 484.3)); --shift: 0px; }

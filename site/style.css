@@ -205,3 +205,42 @@ html[data-theme="dark"] { --tg-grey: .3; }
   .tg-title { margin-top: calc(30 * var(--a) + 18px) !important; }
 }
 @media (prefers-reduced-motion: reduce) { .tg-tags.swing .tg-swing, .tg-soon.pulse .ab, .tg-soon:target .ab { animation: none; } }
+
+/* ================= phone layout refinements (2026-12-01) =================
+   Desktop/tablet (> 560px) is untouched and still follows the mockups 1:1. */
+@media (max-width: 560px) {
+  /* header: readable size, 16px side padding, 44px tap targets */
+  :root { --hs: min(1.15px, calc((100vw - 32px) / 330)); }
+  .top { --u: var(--hs); width: 100%; padding: 0 16px; height: calc(47.3 * var(--hs) + 8px); }
+  .logo { margin-left: 0 !important; margin-top: calc(17.5 * var(--hs) + 4px); }
+  .nav a, .logo, .theme { position: relative; }
+  .nav a::before, .logo::before, .theme::before { content: ""; position: absolute; inset: -14px -6px; }
+  .theme { margin-right: 0 !important; margin-top: calc(18.6 * var(--hs) + 4px); }
+  .nav a { margin-top: calc(var(--t) * var(--hs) + 4px); }
+
+  /* home: same flow, slightly smaller hero title, 24px gutters */
+  .title { width: calc(271.5 * var(--u) * .8); }
+  .tagline { max-width: calc(100% - 48px); }
+  .recent-label { margin-left: 24px; }
+
+  /* about: one text scale for every line, 24px gutters, smaller title, map 70% */
+  .about-stage:not(.tag-stage) { --a: min(.52px, calc((100vw - 48px) / 694)); --shift: calc(186.3 * var(--a) - 24px); }
+  .ab-title { width: min(42vw, 180px) !important; margin-left: auto !important; margin-right: auto !important; margin-top: 28px !important; left: 0; }
+  .ab-who { margin-top: 36px !important; }
+  .ab-map { width: 70%; margin-top: 52px !important; }
+
+  /* tag: centred column, one scale, nothing wider than the 24px gutters */
+  .tag-stage { --a: min(.62px, calc((100vw - 48px) / 484.3)); --shift: 0px; }
+  .tag-stage .ab { margin-left: auto !important; margin-right: auto !important; }
+  .tg-title { margin-top: 28px !important; }
+
+  /* footer icons: bigger tap area without moving them */
+  .socials a { position: relative; }
+  .socials a::before { content: ""; position: absolute; inset: -10px -10px; }
+}
+@media (max-width: 560px) { .tg-title { width: min(21vw, 84px) !important; } }
+@media (max-width: 560px) {
+  /* grey notes: still smaller than the body lines, but readable on a phone */
+  .ab-p1 { width: min(calc(555 * var(--a) * 1.12), calc(100vw - 48px)); }
+  .ab-p2 { width: min(calc(610.3 * var(--a) * 1.12), calc(100vw - 48px)); }
+}

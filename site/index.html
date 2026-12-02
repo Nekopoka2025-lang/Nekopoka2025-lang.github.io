@@ -13,35 +13,51 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261201g">
-  <script src="theme.js?v=20261201g"></script>
+  <link rel="stylesheet" href="style.css?v=20261201h">
+  <script src="theme.js?v=20261201h"></script>
+  <script src="music.js?v=20261201h" defer></script>
 </head>
-<body>
-  <header class="stage top fade" style="--d:.02s">
-    <a class="logo" href="index.html" aria-label="Hello I'm Geometra — home"><img src="assets/logo.svg" alt="Hello I'm Geometra" width="245" height="38"></a>
+<body class="h4">
+  <header class="stage top top-v4 fade" style="--d:.02s">
+    <a class="logo" href="index.html" aria-label="Hello~I am Geometra — home"><img src="assets/h4-logo.svg" alt="Hello~I am Geometra" width="482" height="58"></a>
     <nav class="nav" aria-label="Main">
-      <a class="n-home" href="index.html" aria-current="page"><img src="assets/nav-home.svg" alt="Home" width="59" height="24"></a>
-      <a class="n-tag" href="tag.html"><img src="assets/nav-tag.svg" alt="Tag" width="44" height="31"></a>
-      <a class="n-about" href="about.html"><img src="assets/nav-about.svg" alt="about" width="78" height="27"></a>
+      <a class="n-home" href="index.html" aria-current="page"><img src="assets/h4-nav-home.svg" alt="Home" width="57" height="22"></a>
+      <a class="n-tag" href="tag.html"><img src="assets/h4-nav-tag.svg" alt="Tag" width="42" height="29"></a>
+      <a class="n-about" href="about.html"><img src="assets/h4-nav-about.svg" alt="about" width="75" height="25"></a>
     </nav>
     <button class="theme" type="button" aria-label="切换到深色模式" aria-pressed="false">
-      <img src="assets/sun.svg" alt="" width="48" height="54">
+      <img src="assets/h4-sun.svg" alt="" width="46" height="52">
       <svg viewBox="0 0 26 29" aria-hidden="true"><path d="M17.5 6.5 C 11 7.5, 8.5 13, 10 17.5 C 11.5 22, 16.5 24, 21.5 21.5 C 19 26, 12.5 27, 8 24 C 3 20.5, 2.5 12.5, 7.5 8.5 C 10.5 6, 14.5 5.6, 17.5 6.5 Z"/><path d="M20 4.5 l0 3.2 M18.4 6.1 l3.2 0" /><path d="M23.4 12.2 l0 2 M22.4 13.2 l2 0"/></svg>
     </button>
   </header>
 
   <main class="stage">
     <h1 class="sr-only">Geometra.</h1>
-    <img class="title fade" style="--d:.05s" src="assets/title.svg" alt="Geometra." width="511" height="110">
-    <img class="tagline fade" style="--d:.16s" src="assets/tagline.svg" alt="Here is a site about personality blog — you may ask: why handwriting? Cause I'll tired of rigid printing" width="582" height="109">
-    <div class="start-wrap fade" style="--d:.28s">
-      <button class="start" type="button"><img src="assets/get-start.svg" alt="Get Start" width="222" height="55"></button>
+    <img class="h4-title fade" style="--d:.05s" src="assets/h4-title.svg" alt="Geometra" width="561" height="125">
+    <img class="h4-tagline fade" style="--d:.16s" src="assets/h4-tagline.svg" alt="Hey, here is a site about personality blog ☆" width="664" height="66">
+    <img class="h4-ask fade" style="--d:.22s" src="assets/h4-ask.svg" alt="You may ask: “why use handwriting design whole page”" width="647" height="54">
+    <div class="h4-start-wrap fade" style="--d:.28s">
+      <button class="start h4-start" type="button"><img src="assets/h4-getstart.svg" alt="Get start" width="329" height="129"></button>
     </div>
     <section class="recent" id="recent" aria-label="Recently update">
-      <img class="recent-label fade" style="--d:.4s" src="assets/recently.svg" alt="Recently update..." width="162" height="42">
-      <img class="empty fade" style="--d:.5s" src="assets/nothing.svg" alt="There is nothing" width="301" height="80">
+      <div class="h4-row fade" style="--d:.4s">
+        <img class="h4-recently" src="assets/h4-recently.svg" alt="Recently update" width="228" height="63">
+        <img class="h4-year" src="assets/h4-year.svg" alt="2026" width="147" height="80">
+        <img class="h4-filter" src="assets/h4-filter.svg" alt="" width="36" height="50">
+      </div>
+      <img class="h4-nothing fade" style="--d:.5s" src="assets/h4-nothing.svg" alt="Nothing there..." width="553" height="147">
+    </section>
+    <section class="h4-music fade" style="--d:.55s" aria-label="Music">
+      <img class="h4-click" src="assets/h4-click.svg" alt="Click on the note" width="282" height="42">
+      <div class="h4-scene" role="group" aria-label="Pick a song">
+        <img src="assets/h4-scene.svg" alt="A little person lying on the floor in headphones, with an iced drink and a sheet of paper beside them; three music notes float above" width="594" height="465">
+        <button class="h4-note n1" type="button" data-music-note="1" aria-label="Music 1" aria-pressed="false"><img src="assets/h4-note-1.svg" alt=""><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C 78 3, 97 25, 95 52 C 93 79, 72 97, 45 95 C 19 93, 3 73, 6 46 C 9 22, 30 6, 56 7 C 64 7, 70 10, 75 14"/></svg></button>
+        <button class="h4-note n2" type="button" data-music-note="2" aria-label="Music 2" aria-pressed="false"><img src="assets/h4-note-2.svg" alt=""><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C 78 3, 97 25, 95 52 C 93 79, 72 97, 45 95 C 19 93, 3 73, 6 46 C 9 22, 30 6, 56 7 C 64 7, 70 10, 75 14"/></svg></button>
+        <button class="h4-note n3" type="button" data-music-note="3" aria-label="Music 3" aria-pressed="false"><img src="assets/h4-note-3.svg" alt=""><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 5 C 78 3, 97 25, 95 52 C 93 79, 72 97, 45 95 C 19 93, 3 73, 6 46 C 9 22, 30 6, 56 7 C 64 7, 70 10, 75 14"/></svg></button>
+      </div>
     </section>
   </main>
+
   <footer class="stage fade" style="--d:.6s">
     <figure class="home-me">
       <img src="assets/home-me.svg" alt="I was like… me: a mathemactician live in daydream; a boring Vibecoder; a fantasy musician; a painter die after AI art; a motion designer Dynamic; a person who will never wake up. So bad, right?" width="1051" height="1013">
@@ -52,7 +68,7 @@
       <a href="https://www.facebook.com/share/19M6A4QUwS/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="--h:31.3"><img src="assets/icon-facebook.svg" alt="" width="65" height="114"></a>
       <a href="https://t.me/Nekopoka" target="_blank" rel="noopener noreferrer" aria-label="Telegram" style="--h:22.3"><img src="assets/icon-telegram.svg" alt="" width="83" height="71"></a>
     </nav>
-    <img class="foot-text" src="assets/footer-text.svg" alt="@Geometra handwriting record everything" width="387" height="26">
+    <img class="h4-foot-text" src="assets/h4-footer.svg" alt="@Geometra.handwriting record everything" width="505" height="31">
   </footer>
 </body>
 </html>

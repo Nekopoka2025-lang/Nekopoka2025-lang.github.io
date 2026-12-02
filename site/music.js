@@ -4,6 +4,10 @@
    - Selected track + position are remembered, so moving between pages carries on where you were. */
 (function () {
   'use strict';
+  // One player for the whole visit. router.js swaps page content without reloading, so this script runs once
+  // and the Audio object below is never recreated; it only re-reads the notes after each page swap.
+  if (window.__geoMusic) return;
+  window.__geoMusic = true;
 
   /* ===== EDIT HERE: where the three tracks live (index 0 = Music 1 = left note) =====
      Local files in /music/ for now. To serve from R2 / a CDN instead, put full URLs here, or set
@@ -14,13 +18,16 @@
   var TRACKS = (window.MUSIC_TRACKS && window.MUSIC_TRACKS.length) ? window.MUSIC_TRACKS : DEFAULT_TRACKS;
   var KEY = 'geometra-music';            // localStorage: {t: track index, pos: seconds, on: was playing}
   var audio = new Audio();
+  window.__geoAudio = audio;             // handy for tests / debugging
   audio.loop = true;                     // each track repeats until paused / changed
   audio.preload = 'none';
 
   var cur = -1;                          // selected track index, -1 = none yet
   var unloading = false;
   var lastSave = 0;
-  var toggle, notes = [];
+  var toggle;
+  var missing = {};                      // track index -> true when the file failed to load
+  function getNotes() { return [].slice.call(document.querySelectorAll('[data-music-note]')); }
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(force) {
@@ -36,24 +43,25 @@
       toggle.setAttribute('data-state', playing ? 'playing' : 'paused');
       toggle.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
     }
-    notes.forEach(function (b) {
+    getNotes().forEach(function (b) {
       var i = +b.getAttribute('data-music-note') - 1;
       b.setAttribute('aria-pressed', i === cur ? 'true' : 'false');
       b.classList.toggle('is-playing', i === cur && playing);
+      if (missing[i]) b.setAttribute('data-missing', ''); else b.removeAttribute('data-missing');
     });
   }
 
   function fail(i) {                     // missing / unsupported file: stay quiet, return to the play state
     audio.pause();
     if (toggle) { toggle.classList.remove('shake'); void toggle.offsetWidth; toggle.classList.add('shake'); }
-    notes.forEach(function (b) { if (+b.getAttribute('data-music-note') - 1 === i) b.setAttribute('data-missing', ''); });
+    missing[i] = true;
     render();
   }
 
   function setTrack(i, pos) {
     cur = i;
     audio.src = TRACKS[i];
-    notes.forEach(function (b) { b.removeAttribute('data-missing'); });
+    missing = {};
     if (pos > 0) {
       var seek = function () { try { audio.currentTime = pos; } catch (e) {} audio.removeEventListener('loadedmetadata', seek); };
       audio.addEventListener('loadedmetadata', seek);
@@ -104,11 +112,13 @@
     toggle.addEventListener('click', function () { audio.paused ? play() : pause(); });
     document.body.appendChild(toggle);
 
-    // notes on the home page
-    notes = [].slice.call(document.querySelectorAll('[data-music-note]'));
-    notes.forEach(function (b) {
-      b.addEventListener('click', function () { pick(+b.getAttribute('data-music-note') - 1); });
+    // notes on the home page: delegated, so they work on whichever page content is currently swapped in
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('[data-music-note]');
+      if (b) pick(+b.getAttribute('data-music-note') - 1);
     });
+    // after router.js swaps the page, re-apply the playing / selected state to the new notes
+    document.addEventListener('geo:swap', render);
 
     // restore from the previous page
     var s = load();

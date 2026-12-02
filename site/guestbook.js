@@ -51,6 +51,8 @@
   var drawing = false;
   var submitting = false;
   var pointerId = null;
+  var gen = 0;          // bumped on every init/destroy so late async results from a previous visit are ignored
+  var inited = false;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
 
@@ -361,7 +363,7 @@
       wrap.className = "gb-entry-board";
       var frame = document.createElement("img");
       frame.className = "gb-frame";
-      frame.src = "assets/gb-frame.svg";
+      frame.src = "/assets/gb-frame.svg";
       frame.alt = "";
       frame.setAttribute("aria-hidden", "true");
       var surf = document.createElement("div");
@@ -459,9 +461,12 @@
     submitting = true;
     updatePrompt();
     setStatus("Sending…");
+    var g = gen;
     getTurnstileToken().then(function (token) {
+      if (g !== gen) throw { error: "cancelled", _stale: true };
       return createDrawing(drawing, token);
     }).then(function (res) {
+      if (g !== gen) return;
       var entry = res.entry || { drawing: drawing };
       saved.push(entry);
       totalSaved = saved.length;
@@ -469,25 +474,30 @@
       renderList();
       setStatus("");
     }).catch(function (e) {
+      if (g !== gen) return;
       setStatus(friendlyError(e, "Couldn't send this drawing."), true);
     }).then(function () {
+      if (g !== gen) return;
       submitting = false;
       updatePrompt();
     });
   }
 
-  function loadSaved() {
+  function loadSaved(g) {
     return loadAll().then(function (res) {
+      if (g !== gen) return;
       saved = res.entries || [];
       totalSaved = typeof res.total === "number" ? res.total : saved.length;
       renderList();
       updatePrompt();
     }).catch(function (e) {
+      if (g !== gen) return;
       setStatus(friendlyError(e, "Couldn't load the guestbook."), true);
     });
   }
 
-  function bind() {
+  function init() {
+    if (inited) return;
     board = $("#gb-board");
     surface = $("#gb-surface");
     live = $("#gb-live");
@@ -498,10 +508,16 @@
     statusEl = $("#gb-status");
     listEl = $("#gb-list");
     if (!surface || !live) return;
+    inited = true;
+    gen++;
+    var g = gen;
+    strokes = []; current = null; saved = []; drawing = false; submitting = false; pointerId = null; totalSaved = 0;
 
     live.setAttribute("viewBox", "0 0 1 1");
     live.setAttribute("preserveAspectRatio", "xMidYMid meet");
 
+    // These elements live inside <main>, so their listeners go away with the page content when the
+    // site router swaps pages; destroy() only has to drop references, the Turnstile widget and pending work.
     surface.addEventListener("pointerdown", onDown);
     surface.addEventListener("pointermove", onMove);
     surface.addEventListener("pointerup", onUp);
@@ -514,10 +530,27 @@
     sendBtn && sendBtn.addEventListener("click", function (e) { e.preventDefault(); share(); });
 
     updatePrompt();
-    loadConfig().then(loadSaved);
+    loadConfig().then(function () { if (g === gen) return loadSaved(g); });
   }
 
+  function destroy() {
+    if (!inited) return;
+    inited = false;
+    gen++;                                   // invalidates in-flight config / list / send callbacks
+    if (turnstileWidgetId != null) {
+      try { window.turnstile && window.turnstile.remove(turnstileWidgetId); } catch (e) {}
+      turnstileWidgetId = null;
+    }
+    board = surface = live = promptEl = sendBtn = undoBtn = clearBtn = statusEl = listEl = null;
+    strokes = []; current = null; saved = []; drawing = false; submitting = false; pointerId = null;
+  }
+
+  // Register with the site router (router.js): it calls init() after swapping this page in
+  // and destroy() before swapping it out. init() is idempotent, so a direct load just works too.
+  window.GeoPages = window.GeoPages || {};
+  window.GeoPages.guestbook = { init: init, destroy: destroy };
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bind);
-  } else bind();
+    document.addEventListener("DOMContentLoaded", init);
+  } else init();
 })();

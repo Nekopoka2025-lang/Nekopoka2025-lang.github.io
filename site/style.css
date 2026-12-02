@@ -491,7 +491,8 @@ html[data-theme="dark"] .h4 { --grey-ink: .42; }
 
 @media (max-width: 560px) {
   /* header: the new logo is much wider than the old one, so it shrinks to leave room for the nav */
-  .top-v4 .logo { width: calc(158 * var(--u)); margin: calc(10.5 * var(--u) + 4px) 0 0 0 !important; }
+  /* 2026-12-01 Kellro: half size (158 -> 79) and flush left on phones; top keeps the old vertical centre */
+  .top-v4 .logo { width: calc(79 * var(--u)); margin: calc(15.25 * var(--u) + 4px) 0 0 0 !important; }
   .top-v4 .theme { margin: calc(7.69 * var(--u) + 4px) 0 0 calc(16 * var(--u)) !important; }
   .h4-title { left: 0; }
   .h4-music { width: calc(325.78 * var(--u)); left: calc(19.79 * var(--u)); }
